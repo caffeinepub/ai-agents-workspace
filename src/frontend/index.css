@@ -1,0 +1,252 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Fonts ─────────────────────────────────────────────────── */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2")
+    format("woff2");
+}
+
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("/assets/fonts/Sora[wght].woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("/assets/fonts/JetBrainsMono[wght].woff2") format("woff2");
+}
+
+/* ── Design Tokens ──────────────────────────────────────────── */
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* ── Palette: Deep Indigo Tech ─────────────────────────────
+       Primary:    Electric indigo  oklch(0.52 0.26 264)
+       Background: Blue-tinted off-white  oklch(0.97 0.008 255)
+       Card:       Pure white for elevation contrast
+       Sidebar:    Deep navy-indigo gradient
+    ── */
+
+    --background: 0.97 0.008 255;
+    --foreground: 0.16 0.025 264;
+
+    --card: 0.995 0.003 250;
+    --card-foreground: 0.16 0.025 264;
+
+    --popover: 0.995 0.003 250;
+    --popover-foreground: 0.16 0.025 264;
+
+    /* Electric indigo — punchy, distinctive */
+    --primary: 0.52 0.26 264;
+    --primary-foreground: 0.99 0 0;
+
+    --secondary: 0.93 0.018 260;
+    --secondary-foreground: 0.25 0.04 264;
+
+    --muted: 0.93 0.012 258;
+    --muted-foreground: 0.52 0.025 262;
+
+    --accent: 0.91 0.028 258;
+    --accent-foreground: 0.28 0.1 264;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.89 0.014 262;
+    --input: 0.89 0.014 262;
+    --ring: 0.52 0.26 264;
+
+    /* Chart colors — cohesive blue/indigo family + contrasting accents */
+    --chart-1: 0.52 0.26 264;
+    --chart-2: 0.58 0.2 220;
+    --chart-3: 0.64 0.16 190;
+    --chart-4: 0.62 0.22 300;
+    --chart-5: 0.65 0.19 145;
+
+    /* Sidebar — deep navy-indigo, premium dark */
+    --sidebar: 0.17 0.09 268;
+    --sidebar-foreground: 0.9 0.03 265;
+    --sidebar-primary: 0.58 0.24 264;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.23 0.07 266;
+    --sidebar-accent-foreground: 0.9 0.03 265;
+    --sidebar-border: 0.26 0.065 266;
+    --sidebar-ring: 0.58 0.24 264;
+
+    /* Semantic extras */
+    --success: 0.58 0.19 148;
+    --warning: 0.72 0.19 58;
+    --info: 0.56 0.21 224;
+
+    /* Elevation layer for stat cards */
+    --stat-glow-1: oklch(0.52 0.26 264 / 0.12);
+    --stat-glow-2: oklch(0.58 0.19 148 / 0.12);
+    --stat-glow-3: oklch(0.56 0.21 224 / 0.12);
+    --stat-glow-4: oklch(0.72 0.19 58 / 0.12);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+  }
+}
+
+/* ── Print Styles ───────────────────────────────────────────── */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 11pt;
+  }
+
+  aside,
+  nav,
+  header,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  #invoice-section {
+    border: 1px solid #ddd !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  @page {
+    margin: 1.5cm;
+    size: A4;
+  }
+}
+
+/* ── Custom Utilities ───────────────────────────────────────── */
+@layer utilities {
+  /* Semantic color shorthands */
+  .text-success {
+    color: oklch(var(--success));
+  }
+  .text-warning {
+    color: oklch(var(--warning));
+  }
+  .text-info {
+    color: oklch(var(--info));
+  }
+  .bg-success\/10 {
+    background-color: oklch(var(--success) / 0.1);
+  }
+  .bg-warning\/10 {
+    background-color: oklch(var(--warning) / 0.1);
+  }
+  .bg-info\/10 {
+    background-color: oklch(var(--info) / 0.1);
+  }
+
+  /* Sidebar — deep layered navy */
+  .sidebar-gradient {
+    background: linear-gradient(
+      170deg,
+      oklch(0.19 0.095 268) 0%,
+      oklch(0.14 0.075 278) 100%
+    );
+  }
+
+  /* Primary glow */
+  .glow-primary {
+    box-shadow:
+      0 0 0 1px oklch(0.52 0.26 264 / 0.2),
+      0 4px 20px oklch(0.52 0.26 264 / 0.25);
+  }
+
+  /* Card lift */
+  .card-hover {
+    @apply transition-all duration-200;
+  }
+  .card-hover:hover {
+    box-shadow:
+      0 4px 16px oklch(0.52 0.26 264 / 0.08),
+      0 1px 4px oklch(0 0 0 / 0.06);
+    transform: translateY(-2px);
+  }
+
+  /* Stat card accent strips */
+  .stat-card-primary {
+    border-top: 3px solid oklch(0.52 0.26 264);
+    background: linear-gradient(
+      160deg,
+      oklch(0.995 0.003 250) 0%,
+      oklch(0.97 0.018 262) 100%
+    );
+  }
+  .stat-card-success {
+    border-top: 3px solid oklch(0.58 0.19 148);
+    background: linear-gradient(
+      160deg,
+      oklch(0.995 0.003 250) 0%,
+      oklch(0.97 0.015 145) 100%
+    );
+  }
+  .stat-card-info {
+    border-top: 3px solid oklch(0.56 0.21 224);
+    background: linear-gradient(
+      160deg,
+      oklch(0.995 0.003 250) 0%,
+      oklch(0.97 0.016 222) 100%
+    );
+  }
+  .stat-card-warning {
+    border-top: 3px solid oklch(0.72 0.19 58);
+    background: linear-gradient(
+      160deg,
+      oklch(0.995 0.003 250) 0%,
+      oklch(0.97 0.015 58) 100%
+    );
+  }
+
+  /* Agent card active glow */
+  .agent-card-active {
+    box-shadow:
+      0 0 0 1px oklch(0.58 0.19 148 / 0.35),
+      0 2px 12px oklch(0.58 0.19 148 / 0.1);
+  }
+
+  /* Page header banner */
+  .page-header-band {
+    background: linear-gradient(
+      135deg,
+      oklch(0.995 0.003 250) 0%,
+      oklch(0.94 0.022 260) 100%
+    );
+    border-bottom: 1px solid oklch(0.89 0.014 262);
+  }
+}
